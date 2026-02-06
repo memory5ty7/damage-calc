@@ -80,7 +80,7 @@ const RBY: {[name: string]: MoveData} = {
   Fly: {bp: 70, type: 'Flying'},
   'Focus Energy': {bp: 0, category: 'Status', type: 'Normal'},
   'Fury Attack': {bp: 15, type: 'Normal', multihit: [2, 5]},
-  'Fury Swipes': {bp: 25, type: 'Normal', multihit: [2, 5]},
+  'Fury Swipes': {bp: 18, type: 'Normal', multihit: [2, 5]},
   Glare: {bp: 0, category: 'Status', type: 'Normal'},
   Growth: {bp: 0, category: 'Status', type: 'Normal'},
   Guillotine: {bp: 0, type: 'Normal'},
@@ -145,7 +145,7 @@ const RBY: {[name: string]: MoveData} = {
   'Low Kick': {bp: 50, type: 'Fighting'},
   'Poison Gas': {bp: 0, category: 'Status', type: 'Poison'},
   'Poison Powder': {bp: 0, category: 'Status', type: 'Poison'},
-  'Sky Attack': {bp: 120, type: 'Flying'},
+  'Sky Attack': {bp: 140, type: 'Flying'},
   'String Shot': {bp: 0, category: 'Status', type: 'Bug'},
   Surf: {bp: 95, type: 'Water'},
   'Tail Whip': {bp: 0, category: 'Status', type: 'Normal'},
@@ -198,6 +198,7 @@ const RBY: {[name: string]: MoveData} = {
   'Paleo Wave': {bp: 85, type: 'Rock'},
   'Pay Day': {bp: 40, type: 'Normal'},
   Peck: {bp: 35, type: 'Flying'},
+  'Polar Flare': {bp: 75, type: 'Fire'},
   Pound: {bp: 40, type: 'Normal'},
   Psybeam: {bp: 65, type: 'Psychic'},
   'Quick Attack': {bp: 40, type: 'Normal', priority: 1},
@@ -328,7 +329,7 @@ const GSC_PATCH: {[name: string]: DeepPartial<MoveData>} = {
   Megahorn: {bp: 120, type: 'Bug'},
   'Metal Claw': {bp: 50, type: 'Steel'},
   'Mud-Slap': {bp: 20, type: 'Ground'},
-  Octazooka: {bp: 85, type: 'Water'},
+  Octazooka: {bp: 65, type: 'Water'},
   'Pain Split': {bp: 0, category: 'Status', type: 'Normal'},
   'Shadow Ball': {bp: 80, type: 'Ghost'},
   'Sludge Bomb': {bp: 90, type: 'Poison'},
@@ -436,6 +437,7 @@ const ADV_PATCH: {[name: string]: DeepPartial<MoveData>} = {
   'Mega Punch': {makesContact: true},
   'Metal Claw': {makesContact: true},
   Peck: {makesContact: true},
+  'Polar Flare': {target: 'allAdjacentFoes'},
   Pound: {makesContact: true},
   'Powder Snow': {target: 'allAdjacentFoes'},
   'Quick Attack': {makesContact: true},
@@ -765,6 +767,7 @@ const DPP_PATCH: {[name: string]: DeepPartial<MoveData>} = {
   Peck: {category: 'Physical'},
   'Poison Sting': {category: 'Physical'},
   'Poison Tail': {category: 'Physical'},
+  'Polar Flare': {category: 'Special'},
   Pound: {category: 'Physical'},
   'Powder Snow': {category: 'Special'},
   Present: {category: 'Physical'},
@@ -1286,6 +1289,7 @@ const BW_PATCH: {[name: string]: DeepPartial<MoveData>} = {
   'Poison Jab': {secondaries: true},
   'Poison Sting': {secondaries: true},
   'Poison Tail': {secondaries: true},
+  'Polar Flare': {secondaries: true},
   'Powder Snow': {secondaries: true},
   Psybeam: {secondaries: true},
   Psychic: {secondaries: true},
@@ -1834,7 +1838,7 @@ const XY_PATCH: {[name: string]: DeepPartial<MoveData>} = {
   'Thousand Arrows': {bp: 90, type: 'Ground', target: 'allAdjacentFoes', category: 'Physical'},
   'Thousand Waves': {bp: 90, type: 'Ground', target: 'allAdjacentFoes', category: 'Physical'},
   'Water Shuriken': {
-    bp: 25,
+    bp: 15,
     type: 'Water',
     multihit: [2, 5],
     priority: 1,
@@ -2285,6 +2289,7 @@ const SM_PATCH: {[name: string]: DeepPartial<MoveData>} = {
   'Poison Jab': {zp: 160},
   'Poison Sting': {zp: 100},
   'Poison Tail': {zp: 100},
+  'Polar Flare': {zp: 140},
   Pound: {zp: 100},
   'Powder Snow': {zp: 100},
   'Power Gem': {zp: 160},
@@ -3958,6 +3963,7 @@ const SS_PATCH: {[name: string]: DeepPartial<MoveData>} = {
   'Poison Jab': {maxPower: 90},
   'Poison Sting': {maxPower: 70},
   'Poison Tail': {maxPower: 75},
+  'Polar Flare': {maxPower: 130},
   'Pollen Puff': {maxPower: 130},
   Pound: {maxPower: 90},
   'Powder Snow': {maxPower: 90},
@@ -4238,7 +4244,7 @@ const SV_PATCH: {[name: string]: DeepPartial<MoveData>} = {
     secondaries: true,
   },
   'Bitter Blade': {
-    bp: 50,
+    bp: 90,
     type: 'Fire',
     category: 'Physical',
     zp: 175,
@@ -4373,6 +4379,7 @@ const SV_PATCH: {[name: string]: DeepPartial<MoveData>} = {
     category: 'Special',
     zp: 195,
     maxPower: 140,
+    // Sheer Force boost implemented in gen789.ts
   },
   'Esper Wing': {
     bp: 80,
@@ -4395,7 +4402,7 @@ const SV_PATCH: {[name: string]: DeepPartial<MoveData>} = {
     category: 'Status',
   },
   'Flower Trick': {
-    bp: 60,
+    bp: 70,
     type: 'Grass',
     category: 'Physical',
     willCrit: true,
@@ -4599,15 +4606,6 @@ const SV_PATCH: {[name: string]: DeepPartial<MoveData>} = {
     isPulse: true,
     // Sheer Force boost implemented in gen789.ts
   },
-  'Psychic Noise': {
-    bp: 75,
-    type: 'Psychic',
-    category: 'Special',
-    zp: 140,
-    maxPower: 130,
-    secondaries: true,
-    isSound: true,
-  },
   'Population Bomb': {
     bp: 20,
     type: 'Normal',
@@ -4632,6 +4630,15 @@ const SV_PATCH: {[name: string]: DeepPartial<MoveData>} = {
     bp: 0,
     type: 'Normal',
     category: 'Status',
+  },
+  'Psychic Noise': {
+    bp: 75,
+    type: 'Psychic',
+    category: 'Special',
+    zp: 140,
+    maxPower: 130,
+    secondaries: true,
+    isSound: true,
   },
   Psyblade: {
     bp: 80,
@@ -4913,7 +4920,19 @@ const SV_PATCH: {[name: string]: DeepPartial<MoveData>} = {
   },
 };
 
-const SV: {[name: string]: MoveData} = extend(true, {}, SS, SV_PATCH);
+const ZA_PATCH: {[name: string]: DeepPartial<MoveData>} = {
+  'Nihil Light': {
+    bp: 100,
+    type: 'Dragon',
+    category: 'Special',
+    zp: 180,
+    maxPower: 130,
+    target: 'allAdjacentFoes',
+    ignoreDefensive: true,
+  },
+};
+
+const SV: {[name: string]: MoveData} = extend(true, {}, SS, SV_PATCH, ZA_PATCH);
 
 export const MOVES = [{}, RBY, GSC, ADV, DPP, BW, XY, SM, SS, SV];
 
